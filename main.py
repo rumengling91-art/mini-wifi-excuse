@@ -19,6 +19,8 @@ def validate(text):
         raise ValueError("entry must not contain double spaces")
     if "http" in text.lower():
         raise ValueError("entry must not contain links")
+    if text[-1] not in ".!?":
+        raise ValueError("entry must end with sentence punctuation")
     return text
 
 
